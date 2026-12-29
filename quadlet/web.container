@@ -1,0 +1,14 @@
+[Unit]
+Description=Lab web rootless
+After=network-online.target
+
+[Container]
+ContainerName=lab-web
+Image=docker.io/library/nginx:alpine
+PublishPort=127.0.0.1:8080:80
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
